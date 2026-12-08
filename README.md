@@ -52,3 +52,10 @@ Input validation raises `TypeError` for non-numeric arguments and `ValueError`
 for out-of-range integers or malformed hex strings. Floats are accepted for
 HSL saturation and lightness and are clamped rather than rejected, because
 clamping is what makes the round-trip stable at the extremes.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
